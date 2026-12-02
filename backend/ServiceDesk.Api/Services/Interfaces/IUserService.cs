@@ -1,7 +1,9 @@
 namespace ServiceDesk.Api.Services.Interfaces;
+
 using ServiceDesk.Api.DTOs.Users;
 
-public interface IUserService{
+public interface IUserService
+{
 
     Task<List<UserResponseDto>> GetAllUsersAsync();
 
@@ -10,5 +12,5 @@ public interface IUserService{
 
 
 
-    
+
 }

@@ -1,6 +1,7 @@
 namespace ServiceDesk.Api.Enums;
 
-public enum TicketStatus{
+public enum TicketStatus
+{
     Open,
     InProgress,
     Resolved,

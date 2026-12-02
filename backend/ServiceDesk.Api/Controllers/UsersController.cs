@@ -12,10 +12,10 @@ public class UsersController : ControllerBase
 {
     private readonly IUserService _userService;
 
-    public UsersController (IUserService userService)
+    public UsersController(IUserService userService)
     {
         _userService = userService;
-        
+
     }
     [HttpGet]
     public async Task<IActionResult> GetAll()
@@ -27,7 +27,7 @@ public class UsersController : ControllerBase
     [HttpGet("support-agents")]
     public async Task<IActionResult> GetSupportAgents()
     {
-        var supportAgents= await _userService.GetSupportAgentsAsync();
+        var supportAgents = await _userService.GetSupportAgentsAsync();
         return Ok(supportAgents);
     }
 }

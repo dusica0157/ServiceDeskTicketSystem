@@ -1,8 +1,9 @@
 namespace ServiceDesk.Api.Enums;
 
-public enum CategoryDeleteResult{
+public enum CategoryDeleteResult
+{
     NotFound,
     HasTickets,
     Deleted
-    
+
 }

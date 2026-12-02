@@ -11,5 +11,5 @@ public interface ICategoryService
 
     Task<CategoryResponseDto?> UpdateCategoryAsync(int categoryId, UpdateCategoryDto dto);
 
-    Task<CategoryDeleteResult> DeleteCategoryAsync (int ategoryId);
+    Task<CategoryDeleteResult> DeleteCategoryAsync(int ategoryId);
 }

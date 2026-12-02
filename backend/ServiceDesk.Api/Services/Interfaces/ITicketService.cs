@@ -10,8 +10,8 @@ public interface ITicketService
         CreateTicketDto dto,
         int createdByUserId);
 
-        Task<TicketResponseDto?> GetTicketByIdAsync(int id);
-        Task<TicketResponseDto?> UpdateTicketStatusAsync(int id, UpdateTicketStatusDto dto);
+    Task<TicketResponseDto?> GetTicketByIdAsync(int id);
+    Task<TicketResponseDto?> UpdateTicketStatusAsync(int id, UpdateTicketStatusDto dto);
 
-        Task<TicketResponseDto?> UpdateTicketAgentAsync(int id, UpdateTicketAgentDto dto);
+    Task<TicketResponseDto?> UpdateTicketAgentAsync(int id, UpdateTicketAgentDto dto);
 }

@@ -7,5 +7,5 @@ public interface IAuthService
 {
     
      Task<UserResponseDto?> RegisterAsync(RegisterDto dto);
-     Task<UserResponseDto?> LoginAsync(LoginDto dto);
-}
+     Task<LoginResponseDto?> LoginAsync(LoginDto dto);
+} 

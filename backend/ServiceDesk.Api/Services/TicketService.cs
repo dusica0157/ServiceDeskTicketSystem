@@ -150,12 +150,12 @@ public class TicketService : ITicketService
         var agent = await _db.Users
             .FirstOrDefaultAsync(u => u.Id == dto.AgentId);
 
-        if (agent== null)
+        if (agent == null)
         {
             throw new ArgumentException("Agent does not exist.");
         }
 
-          if (agent.Role != UserRole.SupportAgent)
+        if (agent.Role != UserRole.SupportAgent)
         {
             throw new ArgumentException("Only support agents can be assigned tickets.");
         }
@@ -164,7 +164,7 @@ public class TicketService : ITicketService
 
         await _db.SaveChangesAsync();
 
-         return new TicketResponseDto
+        return new TicketResponseDto
         {
             Id = ticket.Id,
             Title = ticket.Title,

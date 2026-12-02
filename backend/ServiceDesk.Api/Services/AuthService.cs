@@ -51,30 +51,34 @@ public class AuthService : IAuthService
     }
 
 
-    public async Task<UserResponseDto?> LoginAsync(LoginDto dto)
+    public async Task<LoginResponseDto?> LoginAsync(LoginDto dto)
     {
-        
-        var user = await _db.Users.FirstOrDefaultAsync(user=> user.Email == dto.Email);
 
-        if ( user == null)
-        {
-            return null;
-        }
-        
-         var passwordResult = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
+        var user = await _db.Users.FirstOrDefaultAsync(user => user.Email == dto.Email);
 
-         if(passwordResult== PasswordVerificationResult.Failed)
+        if (user == null)
         {
             return null;
         }
 
-        return new UserResponseDto
+        var passwordResult = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
+
+        if (passwordResult == PasswordVerificationResult.Failed)
         {
-            Id= user.Id,
-            FirstName= user.FirstName,
-            LastName= user.LastName,
-            Email= user.Email,
-            Role= user.Role
+            return null;
+        }
+
+        return new LoginResponseDto
+        {
+            User = new UserResponseDto
+            {
+                Id = user.Id,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                Role = user.Role
+            },
+
         };
 
     }

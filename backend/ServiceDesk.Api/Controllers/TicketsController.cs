@@ -33,7 +33,7 @@ public class TicketsController : ControllerBase
             var ticket = await _ticketService.CreateTicketAsync(dto, createdByUserId);
             return StatusCode(201, ticket);
         }
-        
+
         catch (ArgumentException ex)
         {
             return BadRequest(ex.Message);
@@ -74,29 +74,29 @@ public class TicketsController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
-     [HttpPatch("{id}/assign")]
+    [HttpPatch("{id}/assign")]
     public async Task<IActionResult> UpdateAgent(
-        [FromRoute] int id,
-        [FromBody] UpdateTicketAgentDto dto)
+       [FromRoute] int id,
+       [FromBody] UpdateTicketAgentDto dto)
 
     {
         try
         {
-            var updatedTicket= await _ticketService.UpdateTicketAgentAsync(id, dto);
+            var updatedTicket = await _ticketService.UpdateTicketAgentAsync(id, dto);
 
             if (updatedTicket == null)
             {
                 return NotFound();
             }
-            
+
             return Ok(updatedTicket);
 
         }
 
-        catch(ArgumentException ex)
+        catch (ArgumentException ex)
         {
             return BadRequest(ex.Message);
         }
-        
+
     }
 }

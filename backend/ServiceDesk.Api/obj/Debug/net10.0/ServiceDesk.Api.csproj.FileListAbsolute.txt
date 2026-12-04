@@ -130,3 +130,6 @@ C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\
 C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
 C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\DELL\ServiceDeskTicketSystem\backend\ServiceDesk.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll

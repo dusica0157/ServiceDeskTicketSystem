@@ -10,12 +10,17 @@ using Microsoft.AspNetCore.Identity;
 public class AuthService : IAuthService
 {
     private readonly AppDbContext _db;
+
+    private readonly IJwtService _jwtService;
     private readonly PasswordHasher<User> _passwordHasher = new();
 
-    public AuthService(AppDbContext db)
+    public AuthService(AppDbContext db, IJwtService jwtService)
     {
         _db = db;
+        _jwtService = jwtService;
     }
+
+
     public async Task<UserResponseDto?> RegisterAsync(RegisterDto dto)
     {
         var emailExists = await _db.Users.AnyAsync(user => user.Email == dto.Email);
@@ -68,6 +73,8 @@ public class AuthService : IAuthService
             return null;
         }
 
+        var token = _jwtService.GenerateToken(user);
+
         return new LoginResponseDto
         {
             User = new UserResponseDto
@@ -78,6 +85,7 @@ public class AuthService : IAuthService
                 Email = user.Email,
                 Role = user.Role
             },
+            Token = token,
 
         };
 

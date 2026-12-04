@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ServiceDesk.Api.DTOs.Users;
 using ServiceDesk.Api.Models;
 using ServiceDesk.Api.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ServiceDesk.Api.Controllers;
 
@@ -17,6 +18,7 @@ public class UsersController : ControllerBase
         _userService = userService;
 
     }
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {

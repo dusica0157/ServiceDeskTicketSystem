@@ -25,7 +25,7 @@ public class CommentService : ICommentService
         }).ToListAsync();
 
     }
-    public async Task<CommentResponseDto?> CreateCommentAsync(int ticketId, CreateCommentDto dto)
+    public async Task<CommentResponseDto?> CreateCommentAsync(int ticketId, int userId, CreateCommentDto dto)
     {
         var ticket = await _db.Tickets.FirstOrDefaultAsync(ticket => ticket.Id == ticketId);
 
@@ -38,7 +38,7 @@ public class CommentService : ICommentService
         {
             Content = dto.Content,
             TicketId = ticketId,
-            UserId = dto.UserId
+            UserId = userId
 
 
         };

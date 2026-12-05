@@ -1,9 +1,12 @@
 using ServiceDesk.Api.DTOs.Tickets;
 
 namespace ServiceDesk.Api.Services.Interfaces;
+using ServiceDesk.Api.Enums;
 
 public interface ITicketService
 {
+
+    Task<TicketAccessResult> CheckTicketAccessAsync(int ticketId, int userId, string role);
     Task<List<TicketResponseDto>> GetAllTicketsAsync();
 
     Task<TicketResponseDto> CreateTicketAsync(

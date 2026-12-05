@@ -7,6 +7,8 @@ using ServiceDesk.Api.Services.Interfaces;
 
 namespace ServiceDesk.Api.Services;
 
+using ServiceDesk.Api.Enums;
+
 
 public class TicketService : ITicketService
 {
@@ -18,6 +20,40 @@ public class TicketService : ITicketService
         _db = db;
     }
 
+    public async Task<TicketAccessResult> CheckTicketAccessAsync(int ticketId, int userId, string role)
+    {
+        var ticket = await _db.Tickets.FirstOrDefaultAsync(ticket => ticket.Id == ticketId);
+        if (ticket == null)
+        {
+            return TicketAccessResult.NotFound;
+        }
+        if(role == "Admin")
+        {
+              return TicketAccessResult.Allowed;
+
+        }
+        if(role == "Employee")
+        {
+            if(ticket.CreatedByUserId == userId)
+            {
+                return TicketAccessResult.Allowed;
+            }
+
+            return TicketAccessResult.Forbidden;
+        }
+        if(role == "SupportAgent")
+        {
+            if(ticket.AssignedAgentId == userId)
+            {
+                return TicketAccessResult.Allowed;
+            }
+            return TicketAccessResult.Forbidden;
+        }
+
+        return TicketAccessResult.Forbidden;
+
+      
+    }
     public async Task<List<TicketResponseDto>> GetAllTicketsAsync()
     {
         return await _db.Tickets

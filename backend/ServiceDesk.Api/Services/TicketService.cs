@@ -27,23 +27,23 @@ public class TicketService : ITicketService
         {
             return TicketAccessResult.NotFound;
         }
-        if(role == "Admin")
+        if (role == "Admin")
         {
-              return TicketAccessResult.Allowed;
+            return TicketAccessResult.Allowed;
 
         }
-        if(role == "Employee")
+        if (role == "Employee")
         {
-            if(ticket.CreatedByUserId == userId)
+            if (ticket.CreatedByUserId == userId)
             {
                 return TicketAccessResult.Allowed;
             }
 
             return TicketAccessResult.Forbidden;
         }
-        if(role == "SupportAgent")
+        if (role == "SupportAgent")
         {
-            if(ticket.AssignedAgentId == userId)
+            if (ticket.AssignedAgentId == userId)
             {
                 return TicketAccessResult.Allowed;
             }
@@ -52,24 +52,39 @@ public class TicketService : ITicketService
 
         return TicketAccessResult.Forbidden;
 
-      
+
     }
-    public async Task<List<TicketResponseDto>> GetAllTicketsAsync()
+    public async Task<List<TicketResponseDto>> GetAllTicketsAsync(int userId, string role)
     {
-        return await _db.Tickets
-       .Select(ticket => new TicketResponseDto
-       {
-           Id = ticket.Id,
-           Title = ticket.Title,
-           Description = ticket.Description,
-           Status = ticket.Status,
-           Priority = ticket.Priority,
-           CreatedAt = ticket.CreatedAt,
-           CreatedByUserId = ticket.CreatedByUserId,
-           CategoryId = ticket.CategoryId,
-           AssignedAgentId = ticket.AssignedAgentId
-       })
-       .ToListAsync();
+        var query = _db.Tickets.AsQueryable();
+
+        if (role == "Employee")
+        {
+            query = query.Where(ticket => ticket.CreatedByUserId == userId);
+        }
+        else if (role == "SupportAgent")
+        {
+            query = query.Where(ticket => ticket.AssignedAgentId == userId);
+        }
+        else if (role != "Admin")
+        {
+            return new List<TicketResponseDto>();
+        }
+
+        return await query
+            .Select(ticket => new TicketResponseDto
+            {
+                Id = ticket.Id,
+                Title = ticket.Title,
+                Description = ticket.Description,
+                Status = ticket.Status,
+                Priority = ticket.Priority,
+                CreatedAt = ticket.CreatedAt,
+                CreatedByUserId = ticket.CreatedByUserId,
+                CategoryId = ticket.CategoryId,
+                AssignedAgentId = ticket.AssignedAgentId
+            })
+            .ToListAsync();
     }
 
     public async Task<TicketResponseDto> CreateTicketAsync(CreateTicketDto dto, int createdByUserId)

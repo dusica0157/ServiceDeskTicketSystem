@@ -7,7 +7,7 @@ public interface ITicketService
 {
 
     Task<TicketAccessResult> CheckTicketAccessAsync(int ticketId, int userId, string role);
-    Task<List<TicketResponseDto>> GetAllTicketsAsync();
+    Task<List<TicketResponseDto>> GetAllTicketsAsync(int userId, string role);
 
     Task<TicketResponseDto> CreateTicketAsync(
         CreateTicketDto dto,

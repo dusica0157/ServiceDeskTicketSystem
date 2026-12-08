@@ -6,6 +6,7 @@ using ServiceDesk.Api.DTOs.Comments;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using ServiceDesk.Api.Enums;
+using ServiceDesk.Api.Extensions;
 
 [ApiController]
 [Route("api/tickets/{ticketId}/comments")]
@@ -24,19 +25,19 @@ public class CommentsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetTicketComments(int ticketId)
     {
-        var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if(!int.TryParse(userIdClaim, out var userId))
+        var userId = User.GetUserId();
+        if (userId == null)
         {
             return Unauthorized();
         }
 
-        var role = User.FindFirstValue(ClaimTypes.Role);
+        var role = User.GetRole();
         if (string.IsNullOrWhiteSpace(role))
         {
             return Unauthorized();
         }
 
-       var access = await _ticketService.CheckTicketAccessAsync(ticketId, userId, role);
+        var access = await _ticketService.CheckTicketAccessAsync(ticketId, userId.Value, role);
 
         if (access == TicketAccessResult.NotFound)
         {
@@ -57,19 +58,19 @@ public class CommentsController : ControllerBase
     public async Task<IActionResult> AddTicketComments(int ticketId, CreateCommentDto dto)
     {
 
-        var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!int.TryParse(userIdClaim, out var userId))
+        var userId = User.GetUserId();
+        if (userId == null)
         {
             return Unauthorized();
         }
 
-        var role = User.FindFirstValue(ClaimTypes.Role);
+        var role = User.GetRole();
         if (string.IsNullOrWhiteSpace(role))
         {
             return Unauthorized();
         }
 
-        var access = await _ticketService.CheckTicketAccessAsync(ticketId, userId, role);
+        var access = await _ticketService.CheckTicketAccessAsync(ticketId, userId.Value, role);
 
         if (access == TicketAccessResult.NotFound)
         {
@@ -81,7 +82,7 @@ public class CommentsController : ControllerBase
             return Forbid();
         }
 
-        var comment = await _commentService.CreateCommentAsync(ticketId, userId, dto);
+        var comment = await _commentService.CreateCommentAsync(ticketId, userId.Value, dto);
 
 
         if (comment == null)

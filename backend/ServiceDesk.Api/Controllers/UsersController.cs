@@ -9,6 +9,7 @@ namespace ServiceDesk.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class UsersController : ControllerBase
 {
     private readonly IUserService _userService;
@@ -26,6 +27,7 @@ public class UsersController : ControllerBase
 
         return Ok(users);
     }
+    [Authorize(Roles="Admin")]
     [HttpGet("support-agents")]
     public async Task<IActionResult> GetSupportAgents()
     {
